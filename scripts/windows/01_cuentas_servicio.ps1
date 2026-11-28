@@ -1,26 +1,7 @@
-﻿<#
-.SYNOPSIS
-  Crea las cuentas de servicio sin privilegios y les asigna solo los derechos que necesitan.
-
-.DESCRIPTION
-  Por que: si un motor corre como Administrador o SYSTEM y un atacante logra ejecutar codigo
-  a traves de el (por ejemplo con COPY ... PROGRAM en PostgreSQL), hereda el control total
-  de Windows. Con una cuenta estandar dedicada, el dano se queda dentro de esa cuenta.
-
-  Que hace:
-    1. Crea svc_postgres, svc_mongodb y svc_respaldo como usuarios estandar.
-    2. Se asegura de que NO esten en el grupo Administradores.
-    3. Otorga "Iniciar sesion como servicio" (motores) o "como proceso por lotes" (respaldos).
-    4. Niega el inicio de sesion interactivo y por Escritorio remoto a las tres.
-
-  Ejecutar como Administrador. Pide la contraseña de cada cuenta (minimo 16 caracteres);
-  guardenlas en el gestor de contraseñas del equipo.
-#>
-. (Join-Path $PSScriptRoot '..\00_parametros.ps1')
+﻿. (Join-Path $PSScriptRoot '..\00_parametros.ps1')
 Assert-Administrador
 
 function Set-DerechoUsuario {
-    <# Agrega una cuenta a un derecho de usuario de la directiva local (secedit). #>
     param([Parameter(Mandatory)][string]$Cuenta, [Parameter(Mandatory)][string]$Derecho)
     $sidCuenta = (Get-Identidad $Cuenta).Translate([Security.Principal.SecurityIdentifier]).Value
         if (-not $sidCuenta) { throw "No existe la cuenta ${Cuenta}; no se asigna $Derecho" }
@@ -68,7 +49,6 @@ foreach ($c in $cuentas) {
         Write-Paso "  ya existia" 'INFO'
     }
 
-    # Nunca debe ser administradora
     try {
         $esAdmin = Get-LocalGroupMember -Group $grupoAdmins -ErrorAction Stop |
             Where-Object { $_.Name -match "\\$($c.Nombre)$" }

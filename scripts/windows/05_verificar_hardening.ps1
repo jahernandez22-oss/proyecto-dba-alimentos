@@ -1,14 +1,4 @@
-﻿<#
-.SYNOPSIS
-  Checklist automatico de hardening: revisa Windows, PostgreSQL y MongoDB y marca CUMPLE / FALLA.
-
-.DESCRIPTION
-  Genera la tabla que va en la Seccion 1 del reporte ("checklist de hardening completado") y la
-  guarda en C:\DBA\logs\checklist_hardening_<fecha>.csv. Se puede correr cuantas veces se quiera:
-  solo lee, no cambia nada. Correrlo antes de cada checkpoint y antes de la defensa.
-  Ejecutar como Administrador (necesita leer la directiva local y las carpetas protegidas).
-#>
-. (Join-Path $PSScriptRoot '..\00_parametros.ps1')
+﻿. (Join-Path $PSScriptRoot '..\00_parametros.ps1')
 Assert-Administrador
 
 $resultados = New-Object System.Collections.Generic.List[object]
