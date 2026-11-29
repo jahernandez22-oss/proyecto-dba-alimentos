@@ -80,7 +80,7 @@ for ($i = 0; $i -lt 300 -and -not $listo; $i++) {
 if (-not $listo) { throw "PostgreSQL no termino la recuperacion; revisen el log en $($P.PgData)\log" }
 
 # 6) Limpiar los parametros de recuperacion para el siguiente reinicio
-& $psql -h 127.0.0.1 -p $P.PgPuerto -U postgres -w -d postgres -q -c "ALTER SYSTEM RESET recovery_target_time; ALTER SYSTEM RESET recovery_target_action; ALTER SYSTEM RESET restore_command; SELECT pg_reload_conf();" | Out-Null
+& $psql -h 127.0.0.1 -p $P.PgPuerto -U postgres -w -d postgres -q -c 'ALTER SYSTEM RESET recovery_target_time' -c 'ALTER SYSTEM RESET recovery_target_action' -c 'ALTER SYSTEM RESET restore_command' -c 'SELECT pg_reload_conf()' | Out-Null
 $reloj.Stop()
 
 $ultimo = & $psql -h 127.0.0.1 -p $P.PgPuerto -U postgres -w -d $P.PgBase -At -c "SELECT max(momento) FROM auditoria.bitacora_cambios"
