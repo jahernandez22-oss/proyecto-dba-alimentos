@@ -88,7 +88,8 @@ for (const r of lista(db.getSiblingDB(W).getRoles({ showPrivileges: true }), "ro
 }
 print("\n=== Usuarios, roles e IPs permitidas ===");
 for (const base of ["admin", W]) {
-  for (const u of lista(db.getSiblingDB(base).getUsers({ showAuthenticationRestrictions: true }), "users")) {
+  for (const u0 of lista(db.getSiblingDB(base).getUsers(), "users")) {
+    const u = db.getSiblingDB(base).getUser(u0.user, { showAuthenticationRestrictions: true });
     const roles = u.roles.map((x) => `${x.role}@${x.db}`).join(", ");
     const ips = (u.authenticationRestrictions || []).flatMap((a) => a.clientSource || []).join(", ") || "cualquiera";
     print(`${(u.user + "@" + base).padEnd(28)} ${roles.padEnd(60)} IPs: ${ips}`);
