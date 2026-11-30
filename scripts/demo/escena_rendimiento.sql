@@ -28,7 +28,7 @@ WHERE to_char(f.fecha, 'YYYY-MM') = :'mes' AND f.estado <> 'CANCELADA'
 GROUP BY s.nombre, p.categoria ORDER BY venta DESC;
 
 \echo ''
-\echo '=== DESPUÉS 1: la misma consulta con rango de fechas (ahora sí usa los índices) ==='
+\echo '=== DESPUES 1: la misma consulta con rango de fechas (ahora si usa los indices) ==='
 EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
 SELECT s.nombre AS sucursal, p.categoria, count(DISTINCT f.id) AS facturas, sum(d.cantidad) AS piezas, sum(d.importe) AS venta
 FROM erp.facturas f
@@ -39,7 +39,7 @@ WHERE f.fecha >= :'desde' AND f.fecha < :'hasta' AND f.estado <> 'CANCELADA'
 GROUP BY s.nombre, p.categoria ORDER BY venta DESC;
 
 \echo ''
-\echo '=== DESPUÉS 2: el reporte leyendo la vista materializada ==='
+\echo '=== DESPUES 2: el reporte leyendo la vista materializada ==='
 EXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF)
 SELECT sucursal, categoria, facturas, piezas, venta
 FROM reportes.mv_ventas_mensuales WHERE mes = :'desde'::date ORDER BY venta DESC;
