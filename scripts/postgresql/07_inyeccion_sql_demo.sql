@@ -52,24 +52,24 @@ SET ROLE app_ventas;
 \echo '=== 1. Uso normal: buscar un RFC ==='
 SELECT * FROM erp.buscar_cliente_vulnerable('ABA850101AB1');
 
-\echo '=== 2. Inyección clásica: el "RFC" es  x'' OR ''1''=''1  -> devuelve TODOS los clientes ==='
+\echo '=== 2. Inyeccion clasica: el "RFC" es  x'' OR ''1''=''1  -> devuelve TODOS los clientes ==='
 SELECT * FROM erp.buscar_cliente_vulnerable($$x' OR '1'='1$$);
 
-\echo '=== 3. Inyección UNION: intenta robar los usuarios del sistema ==='
+\echo '=== 3. Inyeccion UNION: intenta robar los usuarios del sistema ==='
 SELECT * FROM erp.buscar_cliente_vulnerable($$x' UNION SELECT id, usuario::varchar, nombre, rol_app FROM seguridad.usuarios_sistema --$$);
 
-\echo '=== 4. ...y sus contraseñas. El privilegio mínimo lo detiene: app_ventas no puede leer password_hash ==='
+\echo '=== 4. ...y sus contrasenas. El privilegio minimo lo detiene: app_ventas no puede leer password_hash ==='
 \set ON_ERROR_STOP off
 SELECT * FROM erp.buscar_cliente_vulnerable($$x' UNION SELECT id, password_hash::varchar, nombre, rol_app FROM seguridad.usuarios_sistema --$$);
 \echo '=== 5. ...o intentar con las tarjetas: tampoco ==='
 SELECT * FROM erp.buscar_cliente_vulnerable($$x' UNION SELECT id, ultimos4::varchar, titular, marca FROM seguridad.tarjetas_vip --$$);
 \set ON_ERROR_STOP on
 
-\echo '=== 6. La misma cadena maliciosa contra la función segura: 0 filas ==='
+\echo '=== 6. La misma cadena maliciosa contra la funcion segura: 0 filas ==='
 SELECT * FROM erp.buscar_cliente($$x' OR '1'='1$$);
 SELECT * FROM erp.buscar_cliente_dinamico('rfc', $$x' OR '1'='1$$);
 
-\echo '=== 7. Sentencia preparada (lo que hace un driver con parámetros): 0 filas ==='
+\echo '=== 7. Sentencia preparada (lo que hace un driver con parametros): 0 filas ==='
 PREPARE buscar(text) AS SELECT id, rfc, razon_social FROM erp.clientes WHERE rfc = $1;
 EXECUTE buscar($$x' OR '1'='1$$);
 DEALLOCATE buscar;
@@ -78,4 +78,4 @@ RESET ROLE;
 
 -- Lección para el reporte: la función vulnerable se BORRA después de la demostración.
 DROP FUNCTION erp.buscar_cliente_vulnerable(text);
-\echo 'Función vulnerable eliminada. En la app real, toda consulta usa parámetros.'
+\echo 'Funcion vulnerable eliminada. En la app real, toda consulta usa parametros.'

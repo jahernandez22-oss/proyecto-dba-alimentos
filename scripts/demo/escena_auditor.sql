@@ -5,7 +5,6 @@
 --
 --   psql "host=192.168.56.10 port=15432 dbname=alimentos_erp user=auditor_ti sslmode=require" -f escena_auditor.sql
 -- =============================================================================
-\encoding UTF8
 \pset pager off
 \set ON_ERROR_STOP off
 
