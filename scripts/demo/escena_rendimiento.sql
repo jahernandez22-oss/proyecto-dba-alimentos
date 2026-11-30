@@ -8,7 +8,6 @@
 -- Se corre DESPUÉS de 10_optimizacion.sql. Usa EXPLAIN ANALYZE: ejecuta la consulta de
 -- verdad y muestra el plan con los tiempos reales.
 -- =============================================================================
-\encoding UTF8
 \pset pager off
 \set ON_ERROR_STOP on
 SELECT to_char(date_trunc('month', now()) - interval '1 month', 'YYYY-MM')    AS mes,

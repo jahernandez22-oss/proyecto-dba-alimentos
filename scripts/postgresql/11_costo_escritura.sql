@@ -37,13 +37,13 @@ SELECT pg_temp.medir('+ B-tree de cobertura', ARRAY['(factura_id)', '(factura_id
 SELECT pg_temp.medir('+ BRIN de fecha', ARRAY['(factura_id)', '(factura_id) INCLUDE (producto_id, cantidad, importe)', 'USING brin (fecha)']);
 SELECT pg_temp.medir('+ B-tree de fecha (en vez de BRIN)', ARRAY['(factura_id)', '(factura_id) INCLUDE (producto_id, cantidad, importe)', '(fecha)']);
 
-\echo '=== Costo en escritura de 200 mil INSERT según los índices ==='
+\echo '=== Costo en escritura de 200 mil INSERT segun los indices ==='
 SELECT escenario, indices, ms AS milisegundos,
        round(ms / NULLIF(first_value(ms) OVER (ORDER BY indices, ms), 0), 2) AS veces_mas_lento,
        tamano_total
 FROM resultados ORDER BY indices, ms;
 
-\echo '=== ¿Los índices reales se usan? (idx_scan = veces que el planificador los eligió) ==='
+\echo '=== Los indices reales se usan? (idx_scan = veces que el planificador los eligio) ==='
 SELECT relname AS tabla, indexrelname AS indice, idx_scan AS usos,
        pg_size_pretty(pg_relation_size(indexrelid)) AS tamano
 FROM pg_stat_user_indexes WHERE schemaname IN ('erp', 'reportes') ORDER BY idx_scan DESC, tabla;
