@@ -10,7 +10,7 @@
 \set ON_ERROR_STOP off
 
 \echo ''
-\echo '=== 1. ¿Quién cambió los precios de exportación? (los 4 cambios más recientes) ==='
+\echo '=== 1. Quien cambio los precios de exportacion? (los 4 cambios mas recientes) ==='
 SELECT to_char(momento, 'YYYY-MM-DD HH24:MI:SS') AS momento, usuario_bd, usuario_app,
        ip_cliente, aplicacion, sku, exportacion_antes AS antes, exportacion_despues AS despues
 FROM auditoria.v_cambios_precio ORDER BY momento DESC LIMIT 4;
