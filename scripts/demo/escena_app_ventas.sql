@@ -9,7 +9,6 @@
 --
 -- Nada de esto modifica datos de forma permanente: lo prohibido falla y se revierte.
 -- =============================================================================
-\encoding UTF8
 \pset pager off
 \set ON_ERROR_STOP off
 
